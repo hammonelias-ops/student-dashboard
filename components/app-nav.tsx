@@ -34,7 +34,7 @@ export function Sidebar() {
 
   return (
     <aside className="fixed inset-y-0 left-0 z-10 hidden w-56 flex-col border-r border-sidebar-border bg-sidebar backdrop-blur-xl md:flex">
-      <div className="flex h-20 items-center gap-2.5 px-5 font-heading font-semibold tracking-tight">
+      <div className="flex h-20 items-center gap-2.5 px-5 font-heading text-[15px] font-semibold tracking-tight whitespace-nowrap">
         <span className="glow grid size-8 place-items-center rounded-xl bg-primary text-primary-foreground">
           <BookOpen className="size-4" />
         </span>
