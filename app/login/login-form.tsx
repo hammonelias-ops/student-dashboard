@@ -7,7 +7,7 @@ import { sendMagicLink, signInWithPassword, type LoginState } from "@/app/auth/a
 import { Button } from "@/components/ui/button";
 
 const inputClass =
-  "h-10 w-full rounded-lg border bg-input/30 px-3 text-base outline-none focus-visible:ring-3 focus-visible:ring-ring/50 md:text-sm";
+  "h-11 w-full rounded-xl border bg-white/[0.035] px-3 text-base outline-none focus-visible:ring-3 focus-visible:ring-ring/50 md:text-sm";
 
 // Email + password (works in the installed phone app), with "email me a link" for the first
 // sign-in or a forgotten password.
@@ -23,7 +23,7 @@ export function LoginForm() {
 
   if (link.status === "sent") {
     return (
-      <div className="rounded-xl border p-5 text-sm">
+      <div className="glass rise rounded-2xl p-6 text-sm">
         <p className="font-medium">Link sent</p>
         <p className="mt-1 text-muted-foreground">{link.message}</p>
         <p className="mt-3 text-xs text-muted-foreground">
@@ -40,7 +40,7 @@ export function LoginForm() {
     (linkError && "That link didn't work or has expired. Only the newest link works: send a new one.");
 
   return (
-    <form action={signInAction} className="space-y-3 rounded-xl border p-5">
+    <form action={signInAction} className="glass rise space-y-3 rounded-2xl p-6">
       <label htmlFor="email" className="block text-sm font-medium">
         Email
       </label>

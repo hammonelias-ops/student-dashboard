@@ -162,7 +162,7 @@ export function QuickAdd({ classes }: { classes: ClassRow[] }) {
       )}
 
       {draft && (
-        <div className="space-y-3 rounded-xl border p-4" role="group" aria-label="Check before saving">
+        <div className="glass rise space-y-3 rounded-2xl p-5" role="group" aria-label="Check before saving">
           <p className="text-xs text-muted-foreground">Check it, then save:</p>
           <input
             value={draft.title}

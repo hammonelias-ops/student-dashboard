@@ -39,7 +39,7 @@ async function Habits() {
   const avg = averageHours(nights.map((n) => n.hours));
 
   return (
-    <div className="space-y-10">
+    <div className="stagger space-y-10">
       <section aria-labelledby="goals">
         <div className="flex items-baseline justify-between">
           <h2 id="goals" className="text-sm font-medium text-muted-foreground">
@@ -47,12 +47,15 @@ async function Habits() {
           </h2>
           {habits.length > 0 && (
             <p className="text-sm text-muted-foreground">
-              {doneToday} of {habits.length} today
+              <span className="font-heading text-xl font-bold text-foreground tabular-nums">
+                {doneToday}/{habits.length}
+              </span>{" "}
+              today
             </p>
           )}
         </div>
         {habits.length > 0 ? (
-          <ul className="divide-y">
+          <ul className="glass mt-2 divide-y divide-white/[0.06] rounded-2xl px-5">
             {habits.map((h) => (
               <HabitRow
                 key={h.id}
@@ -82,13 +85,13 @@ async function Habits() {
           </h2>
           <p className="text-sm text-muted-foreground">
             7-day average:{" "}
-            <span className="font-medium text-foreground">{avg == null ? "—" : formatHours(avg)}</span>
+            <span className="font-heading text-xl font-bold text-foreground tabular-nums">{avg == null ? "—" : formatHours(avg)}</span>
           </p>
         </div>
 
         <SleepForm today={today} hours={sleep[today] ?? null} />
 
-        <figure aria-label="Hours of sleep, last 7 nights">
+        <figure aria-label="Hours of sleep, last 7 nights" className="glass rounded-2xl p-5 pt-7">
           <div className="relative flex h-32 items-end gap-2">
             {/* Goal line */}
             <div
@@ -100,10 +103,10 @@ async function Habits() {
             {nights.map(({ day, hours }) => (
               <div key={day} className="flex h-full flex-1 flex-col justify-end" title={`${dayjs(day).format("ddd, MMM D")}: ${hours == null ? "not logged" : formatHours(hours)}`}>
                 {hours == null ? (
-                  <div className="h-1 rounded-sm bg-muted" />
+                  <div className="h-1 rounded-full bg-muted" />
                 ) : (
                   <div
-                    className="rounded-sm bg-primary/70"
+                    className="rounded-t-md bg-gradient-to-t from-primary/50 to-primary shadow-[0_0_16px_-2px_oklch(0.7_0.16_266/55%)]"
                     style={{ height: `${Math.min(hours / SLEEP_SCALE, 1) * 100}%` }}
                   />
                 )}

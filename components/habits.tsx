@@ -60,7 +60,7 @@ export function HabitRow({
         <span className={cn("truncate font-medium", doneToday && "text-muted-foreground")}>{name}</span>
         {count > 0 && (
           <span className="inline-flex shrink-0 items-center gap-1 text-xs text-muted-foreground" title={`${count}-day streak`}>
-            <Flame className={cn("size-3.5", doneToday && "text-primary")} />
+            <Flame className={cn("size-3.5", doneToday && "text-orange-400 drop-shadow-[0_0_6px_rgb(251_146_60)]")} />
             {count}
           </span>
         )}
@@ -82,8 +82,8 @@ export function HabitRow({
             >
               <span
                 className={cn(
-                  "size-4 rounded-full border",
-                  done ? "border-primary bg-primary" : "border-border bg-transparent",
+                  "size-4 rounded-full border transition-all duration-200",
+                  done ? "border-primary bg-primary shadow-[0_0_10px_var(--primary)]" : "border-white/15 bg-white/[0.03]",
                   day === today && "ring-2 ring-ring/40 ring-offset-1 ring-offset-background"
                 )}
               />

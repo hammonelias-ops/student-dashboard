@@ -29,7 +29,7 @@ async function Assignments() {
 
   if (classes.length === 0) {
     return (
-      <div className="rounded-xl border border-dashed p-6 text-sm">
+      <div className="glass rounded-2xl p-6 text-sm">
         <p className="font-medium">Start by adding your classes</p>
         <p className="mt-1 text-muted-foreground">
           Each class gets a short code and its own color, used everywhere in the dashboard.
@@ -52,7 +52,7 @@ async function Assignments() {
   const classById = new Map(classes.map((c) => [c.id, c]));
 
   return (
-    <div className="space-y-8">
+    <div className="stagger space-y-8">
       <ClassStrip classes={classes} />
 
       <QuickAdd classes={classes} />
@@ -89,17 +89,17 @@ function ClassStrip({ classes }: { classes: ClassRow[] }) {
           key={c.id}
           href={`/assignments/classes/${c.id}`}
           title={`Edit ${c.name}`}
-          className="inline-flex items-center gap-2 rounded-full border px-3 py-1 text-sm transition-colors hover:bg-muted/50"
+          className="glass lift inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-sm"
         >
-          <span className="size-2.5 rounded-full" style={{ backgroundColor: c.color ?? undefined }} />
+          <span className="size-2.5 rounded-full" style={{ backgroundColor: c.color ?? undefined, boxShadow: `0 0 10px ${c.color}` }} />
           <span className="font-medium">{c.code}</span>
           <span className="text-muted-foreground">{c.name}</span>
-          {c.grade != null && <span className="text-muted-foreground">· {Number(c.grade)}%</span>}
+          {c.grade != null && <span className="font-semibold tabular-nums">{Number(c.grade)}%</span>}
         </Link>
       ))}
       <Link
         href="/assignments/classes/new"
-        className="inline-flex items-center gap-1 rounded-full border border-dashed px-3 py-1 text-sm text-muted-foreground transition-colors hover:bg-muted/50 hover:text-foreground"
+        className="inline-flex items-center gap-1 rounded-full border border-dashed px-3.5 py-1.5 text-sm text-muted-foreground transition-colors hover:bg-muted/50 hover:text-foreground"
       >
         <Plus className="size-3.5" />
         Class
@@ -115,16 +115,18 @@ function TaskSection({ title, ...props }: ListProps & { title: string }) {
   return (
     <section>
       <h2 className="text-sm font-medium text-muted-foreground">
-        {title} ({props.tasks.length})
+        <span className="font-semibold text-foreground">{title}</span> {props.tasks.length}
       </h2>
-      <TaskList {...props} />
+      <div className="glass mt-2 rounded-2xl px-5">
+        <TaskList {...props} />
+      </div>
     </section>
   );
 }
 
 function TaskList({ tasks, classById, tz, now }: ListProps) {
   return (
-    <ul className="divide-y">
+    <ul className="divide-y divide-white/[0.06]">
       {tasks.map((t) => (
         <TaskRowItem
           key={t.id}

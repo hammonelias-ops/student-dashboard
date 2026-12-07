@@ -9,9 +9,12 @@ export default function LoginPage() {
   return (
     <main className="flex min-h-dvh items-center justify-center px-4">
       <div className="w-full max-w-sm">
-        <div className="mb-6 flex items-center gap-2 font-heading text-lg font-semibold">
-          <BookOpen className="size-5 text-primary" />
-          Student Dashboard
+        <div className="rise mb-8 text-center">
+          <span className="glow mx-auto grid size-14 place-items-center rounded-2xl bg-primary text-primary-foreground">
+            <BookOpen className="size-6" />
+          </span>
+          <h1 className="glow-text mt-5 font-heading text-3xl font-bold tracking-tight">Student Dashboard</h1>
+          <p className="mt-1 text-sm text-muted-foreground">School and life in one place.</p>
         </div>
         <Suspense>
           <LoginForm />

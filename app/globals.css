@@ -84,37 +84,38 @@
 }
 
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.68 0.15 264);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
+  /* Sleek & glowy: deep blue-black, glassy surfaces, one soft blue glow */
+  --background: oklch(0.135 0.018 268);
+  --foreground: oklch(0.97 0.005 268);
+  --card: oklch(0.19 0.02 268);
+  --card-foreground: oklch(0.97 0.005 268);
+  --popover: oklch(0.2 0.022 268);
+  --popover-foreground: oklch(0.97 0.005 268);
+  --primary: oklch(0.7 0.16 266);
+  --primary-foreground: oklch(0.99 0 0);
+  --secondary: oklch(0.24 0.02 268);
+  --secondary-foreground: oklch(0.97 0.005 268);
+  --muted: oklch(0.24 0.02 268);
+  --muted-foreground: oklch(0.72 0.02 268);
+  --accent: oklch(0.26 0.03 268);
+  --accent-foreground: oklch(0.97 0.005 268);
   --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.68 0.15 264);
+  --border: oklch(1 0 0 / 9%);
+  --input: oklch(1 0 0 / 12%);
+  --ring: oklch(0.7 0.16 266);
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);
   --chart-4: oklch(0.371 0 0);
   --chart-5: oklch(0.269 0 0);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.68 0.15 264);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+  --sidebar: oklch(0.16 0.02 268 / 70%);
+  --sidebar-foreground: oklch(0.97 0.005 268);
+  --sidebar-primary: oklch(0.7 0.16 266);
+  --sidebar-primary-foreground: oklch(0.99 0 0);
+  --sidebar-accent: oklch(0.7 0.16 266 / 14%);
+  --sidebar-accent-foreground: oklch(0.97 0.005 268);
+  --sidebar-border: oklch(1 0 0 / 8%);
+  --sidebar-ring: oklch(0.7 0.16 266);
 }
 
 @layer base {
@@ -124,11 +125,102 @@
   body {
     @apply bg-background text-foreground;
   }
+  /* Ambient glow behind everything: blue top-left, violet bottom-right */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(60rem 36rem at 12% -8%, oklch(0.7 0.16 266 / 16%), transparent 70%),
+      radial-gradient(48rem 32rem at 100% 105%, oklch(0.62 0.17 300 / 11%), transparent 70%);
+  }
+  ::selection {
+    background: oklch(0.7 0.16 266 / 35%);
+  }
+  details > summary::-webkit-details-marker {
+    display: none;
+  }
+  details > summary {
+    list-style: none;
+  }
+  details > summary::before {
+    content: "▸";
+    display: inline-block;
+    width: 1em;
+    transition: transform 0.2s ease;
+  }
+  details[open] > summary::before {
+    transform: rotate(90deg);
+  }
   button:not(:disabled), [role="button"]:not(:disabled) {
     cursor: pointer;
   }
   html {
     @apply font-sans;
+  }
+}
+
+/* Glassy card: faint top highlight, soft shadow, blur */
+@utility glass {
+  background: linear-gradient(180deg, oklch(1 0 0 / 5.5%), oklch(1 0 0 / 2%));
+  border: 1px solid oklch(1 0 0 / 9%);
+  box-shadow:
+    inset 0 1px 0 oklch(1 0 0 / 6%),
+    0 12px 32px -16px oklch(0 0 0 / 70%);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+/* Soft blue glow (primary buttons, active nav, today's dot) */
+@utility glow {
+  box-shadow:
+    0 0 0 1px oklch(0.7 0.16 266 / 45%),
+    0 8px 28px -6px oklch(0.7 0.16 266 / 55%);
+}
+@utility glow-text {
+  text-shadow: 0 0 24px oklch(0.7 0.16 266 / 45%);
+}
+@utility lift {
+  transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  &:hover {
+    transform: translateY(-1px);
+    border-color: oklch(1 0 0 / 15%);
+  }
+}
+
+/* Page content rises in, children staggered */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@utility rise {
+  animation: rise 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@utility stagger {
+  & > * {
+    animation: rise 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  & > *:nth-child(2) { animation-delay: 40ms; }
+  & > *:nth-child(3) { animation-delay: 80ms; }
+  & > *:nth-child(4) { animation-delay: 120ms; }
+  & > *:nth-child(5) { animation-delay: 160ms; }
+  & > *:nth-child(6) { animation-delay: 200ms; }
+  & > *:nth-child(n + 7) { animation-delay: 240ms; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
   }
 }
 
@@ -183,8 +275,21 @@
   cursor: pointer;
 }
 .student-calendar .fc .fc-daygrid-event {
-  border-radius: 4px;
+  border-radius: 6px;
   font-weight: 500;
+}
+.student-calendar .fc .fc-daygrid-day.fc-day-today .fc-daygrid-day-number {
+  color: var(--primary-foreground);
+  background: var(--primary);
+  border-radius: 999px;
+  min-width: 1.6rem;
+  text-align: center;
+  margin: 2px;
+  box-shadow: 0 0 14px oklch(0.7 0.16 266 / 60%);
+}
+.student-calendar .fc .fc-view-harness {
+  border-radius: var(--radius-xl);
+  overflow: hidden;
 }
 .student-calendar .fc .fc-task-done {
   opacity: 0.45;

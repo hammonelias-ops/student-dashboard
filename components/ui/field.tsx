@@ -2,7 +2,7 @@ import { cn } from "@/lib/utils";
 
 // Shared look for text inputs, selects and textareas (16px on phones so iOS doesn't zoom in)
 export const inputClass =
-  "w-full rounded-lg border bg-input/30 px-3 text-base outline-none transition-colors focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:opacity-50 md:text-sm";
+  "w-full rounded-xl border bg-white/[0.035] px-3 placeholder:text-muted-foreground/60 text-base outline-none transition-colors focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:opacity-50 md:text-sm";
 
 export function Field({
   label,
@@ -52,7 +52,10 @@ export function ClassBadge({
 }) {
   return (
     <span className={cn("inline-flex items-center gap-1.5 text-xs font-medium", className)}>
-      <span className="size-2 rounded-full" style={{ backgroundColor: color ?? "currentColor" }} />
+      <span
+        className="size-2 rounded-full"
+        style={{ backgroundColor: color ?? "currentColor", boxShadow: color ? `0 0 8px ${color}` : undefined }}
+      />
       {code}
     </span>
   );

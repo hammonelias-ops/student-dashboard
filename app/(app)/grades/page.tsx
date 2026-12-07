@@ -48,13 +48,13 @@ async function Grades() {
 
   return (
     <div className="space-y-10">
-      <p className="text-muted-foreground">
+      <p className="rise text-muted-foreground">
         {belowGoal === 0
           ? `At or above your goal in all ${classes.length} classes.`
           : `${belowGoal} of ${classes.length} classes below your goal.`}
       </p>
 
-      <section aria-label="Grade by class" className="grid gap-4 lg:grid-cols-2">
+      <section aria-label="Grade by class" className="stagger grid gap-4 lg:grid-cols-2">
         {sorted.map((c) => {
           const points = history.filter((h) => h.classId === c.id);
           const grade = c.grade == null ? null : Number(c.grade);
@@ -64,11 +64,15 @@ async function Grades() {
           const change = prev != null && grade != null ? Math.round((grade - prev) * 10) / 10 : null;
 
           return (
-            <article key={c.id} className="rounded-xl border p-4">
+            <article
+              key={c.id}
+              className="glass lift relative overflow-hidden rounded-2xl p-5"
+              style={{ backgroundImage: `radial-gradient(18rem 9rem at 100% 0%, ${c.color ?? "#6895f4"}22, transparent 70%)` }}
+            >
               <header className="flex items-start justify-between gap-3">
                 <div className="min-w-0">
-                  <h2 className="flex items-center gap-2 font-medium">
-                    <span className="size-2.5 shrink-0 rounded-full" style={{ backgroundColor: c.color ?? undefined }} />
+                  <h2 className="flex items-center gap-2 font-semibold">
+                    <span className="size-2.5 shrink-0 rounded-full" style={{ backgroundColor: c.color ?? undefined, boxShadow: `0 0 10px ${c.color}` }} />
                     <span className="truncate">{c.name}</span>
                   </h2>
                   <p className="mt-0.5 text-xs text-muted-foreground">
@@ -78,14 +82,20 @@ async function Grades() {
                     {change != null && change !== 0 && ` · ${change > 0 ? "▲" : "▼"} ${Math.abs(change)} since last check`}
                   </p>
                 </div>
-                <p className="shrink-0 text-2xl font-semibold tabular-nums">{grade == null ? "—" : `${grade}%`}</p>
+                <p
+                  className="shrink-0 font-heading text-4xl leading-none font-bold tracking-tight tabular-nums"
+                  style={grade == null ? undefined : { textShadow: `0 0 28px ${c.color ?? "#6895f4"}66` }}
+                >
+                  {grade == null ? "—" : grade}
+                  {grade != null && <span className="ml-0.5 text-lg font-semibold text-muted-foreground">%</span>}
+                </p>
               </header>
 
               <div className="mt-3">
                 {points.length >= 2 ? (
                   <GradeChart points={points} goal={goal} color={c.color ?? "#5b8def"} />
                 ) : (
-                  <p className="rounded-lg bg-muted/30 px-3 py-4 text-center text-xs text-muted-foreground">
+                  <p className="rounded-xl bg-white/[0.03] px-3 py-4 text-center text-xs text-muted-foreground">
                     The trend line starts once there are two grade checks.
                   </p>
                 )}

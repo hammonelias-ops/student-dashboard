@@ -85,7 +85,7 @@ export function FinalCalculator({ classes }: { classes: ClassOption[] }) {
           <input id="calc-target" inputMode="decimal" value={target} onChange={(e) => setTarget(e.target.value)} className={`${inputClass} h-10`} />
         </Field>
       </div>
-      <p className="rounded-lg border px-4 py-3 text-sm" aria-live="polite">
+      <p className="glass rounded-xl px-4 py-3 text-sm" aria-live="polite">
         {result}
       </p>
     </div>
